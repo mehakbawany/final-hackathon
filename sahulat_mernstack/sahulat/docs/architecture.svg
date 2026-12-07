@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="DM Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17130F"/></marker>
+    <pattern id="d" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#17130F" opacity=".15"/></pattern>
+  </defs>
+  <rect width="1200" height="720" fill="#F6EFE3"/><rect width="1200" height="720" fill="url(#d)"/>
+  <text x="40" y="52" font-size="30" font-weight="800" fill="#17130F">Sahulat · Architecture</text>
+  <text x="40" y="78" font-size="14" fill="#6B6257">React SPA ⇄ REST + Socket.IO ⇄ Express ⇄ MongoDB · every sensitive action checked on the server by role AND ownership</text>
+
+  <!-- Frontend -->
+  <g stroke="#17130F" stroke-width="3">
+    <rect x="40" y="120" width="330" height="520" rx="18" fill="#FFB81C"/>
+    <rect x="60" y="180" width="290" height="62" rx="12" fill="#FFFBF3"/><rect x="60" y="256" width="290" height="62" rx="12" fill="#FFFBF3"/>
+    <rect x="60" y="332" width="290" height="62" rx="12" fill="#FFFBF3"/><rect x="60" y="408" width="290" height="62" rx="12" fill="#FFFBF3"/>
+    <rect x="60" y="484" width="290" height="62" rx="12" fill="#FFFBF3"/><rect x="60" y="560" width="290" height="62" rx="12" fill="#FFFBF3"/>
+  </g>
+  <text x="60" y="156" font-size="22" font-weight="800" fill="#17130F">FRONTEND · Vite</text>
+  <g font-size="14" fill="#17130F" font-weight="700">
+    <text x="76" y="206">React 18 + React Router (role-guarded)</text><text x="76" y="228" font-weight="400">Public · Customer · Provider · Admin</text>
+    <text x="76" y="282">Redux Toolkit store</text><text x="76" y="304" font-weight="400">auth · theme/lang · notifications</text>
+    <text x="76" y="358">Axios + JWT interceptor</text><text x="76" y="380" font-weight="400">401 → clean logout · Idempotency-Key</text>
+    <text x="76" y="434">socket.io-client (SocketBridge)</text><text x="76" y="456" font-weight="400">toasts · bell · live booking refresh</text>
+    <text x="76" y="510">Tailwind + GSAP</text><text x="76" y="532" font-weight="400">Chai/Raat themes · EN/اردو RTL</text>
+    <text x="76" y="586">Recharts · QR · React Hook Form</text><text x="76" y="608" font-weight="400">admin charts · receipts · validation</text>
+  </g>
+
+  <!-- API -->
+  <g stroke="#17130F" stroke-width="3">
+    <rect x="440" y="120" width="360" height="520" rx="18" fill="#FFFBF3"/>
+    <rect x="460" y="180" width="320" height="56" rx="12" fill="#4AA8FF"/>
+    <rect x="460" y="250" width="320" height="56" rx="12" fill="#FF6FA3"/>
+    <rect x="460" y="320" width="320" height="56" rx="12" fill="#FFB81C"/>
+    <rect x="460" y="390" width="320" height="110" rx="12" fill="#0E8C7F"/>
+    <rect x="460" y="514" width="320" height="108" rx="12" fill="#E63B2E"/>
+  </g>
+  <text x="460" y="156" font-size="22" font-weight="800" fill="#17130F">EXPRESS API · Node</text>
+  <g font-size="14" font-weight="700" fill="#17130F">
+    <text x="476" y="205">helmet · CORS · rate-limit · zod</text><text x="476" y="226" font-weight="400">hardening + input validation</text>
+    <text x="476" y="275">protect  → verify JWT, load user</text><text x="476" y="296" font-weight="400">role comes from DB, never the token</text>
+    <text x="476" y="345">authorize('customer'|'provider'|'admin')</text><text x="476" y="366" font-weight="400">RBAC middleware per route</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#FFFFFF">
+    <text x="476" y="415">Ownership: loadBooking()</text><text x="476" y="436" font-weight="400">customer ∨ its provider ∨ admin</text>
+    <text x="476" y="458" font-weight="400">Booking FLOW (compare-and-set)</text><text x="476" y="480" font-weight="400">Requested→Accepted→On the way→…</text>
+    <text x="476" y="539">Wallet pay · idempotent</text><text x="476" y="560" font-weight="400">unique Idempotency-Key index +</text>
+    <text x="476" y="580" font-weight="400">1 success per booking + atomic debit</text><text x="476" y="602" font-weight="400">Multer → Cloudinary / local disk</text>
+  </g>
+
+  <!-- Socket + storage -->
+  <g stroke="#17130F" stroke-width="3">
+    <rect x="870" y="120" width="290" height="150" rx="18" fill="#FF6FA3"/>
+    <rect x="870" y="300" width="290" height="190" rx="18" fill="#17130F"/>
+    <rect x="870" y="520" width="290" height="120" rx="18" fill="#FFFBF3"/>
+  </g>
+  <g font-size="14" fill="#17130F" font-weight="700">
+    <text x="888" y="152" font-size="20" font-weight="800">SOCKET.IO</text>
+    <text x="888" y="180">JWT-authenticated handshake</text><text x="888" y="202" font-weight="400">rooms: user:ID · admin · booking:ID</text>
+    <text x="888" y="224" font-weight="400">booking:new · booking:updated</text><text x="888" y="246" font-weight="400">notification:new (+ unread count)</text>
+  </g>
+  <g font-size="14" fill="#F4EEE2" font-weight="700">
+    <text x="888" y="332" font-size="20" font-weight="800" fill="#FFB81C">MONGODB · Mongoose</text>
+    <text x="888" y="358" font-weight="400">users · providers · services</text><text x="888" y="380" font-weight="400">bookings · booking_events (append-only)</text>
+    <text x="888" y="402" font-weight="400">payments · wallettxes · reviews</text><text x="888" y="424" font-weight="400">availabilities (unique slot) · notifications</text>
+    <text x="888" y="452" font-weight="400" fill="#FFB81C">indexes enforce: idempotency,</text><text x="888" y="472" font-weight="400" fill="#FFB81C">one-slot-one-booking, 1 payment</text>
+  </g>
+  <g font-size="14" fill="#17130F" font-weight="700"><text x="888" y="552" font-size="20" font-weight="800">FILE STORAGE</text><text x="888" y="580" font-weight="400">Cloudinary (if keys set)</text><text x="888" y="602" font-weight="400">else /uploads on disk</text></g>
+
+  <!-- arrows -->
+  <g stroke="#17130F" stroke-width="3.5" fill="none" marker-end="url(#a)" marker-start="url(#a)">
+    <path d="M370 280 H440"/><path d="M370 440 C 600 90, 760 90, 870 190" stroke-dasharray="10 7"/>
+    <path d="M800 350 H870"/><path d="M800 570 H870"/><path d="M800 200 H870" stroke-dasharray="10 7"/>
+  </g>
+  <text x="380" y="270" font-size="12" font-weight="800" fill="#17130F">REST</text>
+  <text x="586" y="104" font-size="12" font-weight="800" fill="#17130F">WebSocket (live)</text>
+</svg>

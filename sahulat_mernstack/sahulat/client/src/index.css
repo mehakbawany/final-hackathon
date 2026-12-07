@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────── Design tokens: "Chai" (light) and "Raat" (dark) ───────── */
+:root {
+  --bg: 246 239 227;
+  --surface: 255 251 243;
+  --soft: 236 226 205;
+  --ink: 23 19 15;
+  --muted: 107 98 87;
+  --edge: 23 19 15;
+  --shadow: 23 19 15;
+  --marigold: 255 184 28;
+  --chili: 230 59 46;
+  --peacock: 14 140 127;
+  --rose: 255 111 163;
+  --sky: 74 168 255;
+  color-scheme: light;
+}
+.dark {
+  --bg: 14 16 21;
+  --surface: 23 26 33;
+  --soft: 34 38 47;
+  --ink: 244 238 226;
+  --muted: 160 154 140;
+  --edge: 244 238 226;
+  --shadow: 255 184 28;
+  --marigold: 255 190 46;
+  --chili: 255 96 82;
+  --peacock: 44 200 182;
+  --rose: 255 124 172;
+  --sky: 96 178 255;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    overflow-x: hidden;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  [dir='rtl'] body, [dir='rtl'] input, [dir='rtl'] textarea, [dir='rtl'] select, [dir='rtl'] button { font-family: 'Noto Nastaliq Urdu', 'DM Sans', serif; line-height: 2; }
+  [dir='rtl'] .font-display { font-family: 'Noto Nastaliq Urdu', 'Bricolage Grotesque', serif; line-height: 1.8; letter-spacing: 0; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: rgb(var(--marigold)); color: #17130F; }
+  :focus-visible { outline: 3px solid rgb(var(--sky)); outline-offset: 2px; border-radius: 8px; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--edge) / .55); border: 3px solid rgb(var(--bg)); border-radius: 99px; }
+  img, svg { max-width: 100%; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl border-2 border-edge bg-surface shadow-hard; }
+  .card-flat { @apply rounded-2xl border-2 border-edge/80 bg-surface; }
+  .card-hover { @apply transition-all duration-200 hover:-translate-y-1 hover:-translate-x-0.5 hover:shadow-hard-lg; }
+  .btn { @apply relative inline-flex select-none items-center justify-center gap-2 rounded-xl border-2 border-edge px-4 py-2.5 text-sm font-bold shadow-hard-sm transition-all duration-150 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply bg-marigold text-[#17130F] hover:-translate-y-0.5 hover:shadow-hard; }
+  .btn-ink { @apply bg-ink text-bg hover:-translate-y-0.5 hover:shadow-hard; }
+  .btn-outline { @apply bg-surface text-ink hover:-translate-y-0.5 hover:shadow-hard; }
+  .btn-danger { @apply bg-chili text-white hover:-translate-y-0.5 hover:shadow-hard; }
+  .btn-ghost { @apply border-transparent bg-transparent shadow-none hover:bg-soft; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .btn-lg { @apply px-6 py-3.5 text-base rounded-2xl; }
+  .input { @apply w-full rounded-xl border-2 border-edge/80 bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-edge focus:shadow-hard-sm focus:outline-none; }
+  .input-error { @apply border-chili; }
+  .label { @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted; }
+  .sticker { @apply inline-flex items-center gap-1.5 rounded-full border-2 border-edge bg-marigold px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#17130F]; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border-2 border-edge/70 bg-surface px-3 py-1.5 text-xs font-bold transition hover:border-edge; }
+  .chip-on { @apply border-edge bg-ink text-bg; }
+  .tag-mono { @apply font-mono text-xs font-bold tracking-wide; }
+  .skeleton { @apply animate-pulse rounded-xl bg-soft; }
+  .link-u { background-image: linear-gradient(rgb(var(--marigold)), rgb(var(--marigold))); background-size: 100% 3px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s; }
+  .link-u:hover { background-size: 100% 100%; color: #17130F; }
+}
+
+/* Truck-art inspired stripes + jaali lattice helpers */
+.stripes { background-image: repeating-linear-gradient(45deg, rgb(var(--edge)) 0 2px, transparent 2px 10px); }
+.dots { background-image: radial-gradient(rgb(var(--edge) / .22) 1.4px, transparent 1.4px); background-size: 18px 18px; }
+.perf { --r: 7px; -webkit-mask: radial-gradient(circle var(--r) at var(--r) 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at calc(100% - var(--r)) 50%, transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle var(--r) at var(--r) 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at calc(100% - var(--r)) 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+.dashed-road { background-image: repeating-linear-gradient(90deg, rgb(var(--edge)) 0 14px, transparent 14px 26px); height: 4px; }
+
+/* Recharts follows the theme */
+.recharts-text, .recharts-cartesian-axis-tick-value { fill: rgb(var(--muted)) !important; font-family: 'DM Sans', sans-serif; font-size: 12px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--edge) / .14); }
+.recharts-tooltip-wrapper .recharts-default-tooltip { background: rgb(var(--surface)) !important; border: 2px solid rgb(var(--edge)) !important; border-radius: 12px; box-shadow: 4px 4px 0 rgb(var(--shadow)); color: rgb(var(--ink)); }
+
+/* Toasts */
+.toast-card { background: rgb(var(--surface)) !important; color: rgb(var(--ink)) !important; border: 2px solid rgb(var(--edge)) !important; border-radius: 14px !important; box-shadow: 4px 4px 0 rgb(var(--shadow)) !important; font-weight: 600; }
+
+/* Smooth theme change */
+.theme-anim *, .theme-anim *::before, .theme-anim *::after { transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Printable receipt */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border-color: #000 !important; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
